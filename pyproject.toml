@@ -74,9 +74,6 @@ include = [
   "/pyproject.toml",
   "/CHANGELOG.md",
 ]
-exclude = [
-  "/examples/assets",
-]
 
 [tool.hatch.build.targets.wheel]
 packages = ["glasswarp"]
