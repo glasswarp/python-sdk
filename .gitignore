@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+# Local demo captures (not part of the published package)
+gemini_*.jpg
+paint_*.jpg
+examples/vp0_out/
+
+# secrets / local
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+LOOP_BENCH_RESULTS.md
+examples/vp0_out/
+examples/gemini_*.jpg
+examples/paint_*_final.jpg
+examples/paint_*_verify.jpg

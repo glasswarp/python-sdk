@@ -1,0 +1,90 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "glasswarp"
+version = "0.1.4"
+description = "Eyes and hands for AI agents on real Windows — Python SDK for the Glasswarp Platform API."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+authors = [
+  { name = "Woodrow Stores LLC", email = "hello@glasswarp.com" },
+]
+keywords = [
+  "glasswarp",
+  "computer-use",
+  "windows",
+  "agents",
+  "screenshot",
+  "automation",
+  "mcp",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = [
+  "httpx>=0.24",
+]
+
+[project.optional-dependencies]
+grounding = [
+  "pillow>=10",
+]
+demos = [
+  "pillow>=10",
+]
+dev = [
+  "pytest>=7",
+  "pytest-httpx>=0.21",
+  "build>=1.2",
+  "twine>=5",
+]
+
+[project.scripts]
+glasswarp-demo = "glasswarp.demos.cli:main"
+
+[project.urls]
+Homepage = "https://www.glasswarp.com"
+Documentation = "https://docs.glasswarp.com"
+Repository = "https://github.com/glasswarp/python-sdk"
+Issues = "https://github.com/glasswarp/python-sdk/issues"
+Changelog = "https://github.com/glasswarp/python-sdk/blob/main/CHANGELOG.md"
+
+[tool.hatch.build]
+# Package + lean demo script bundle (brains stay example/customer code).
+[tool.hatch.build.targets.sdist]
+include = [
+  "/glasswarp",
+  "/examples",
+  "/README.md",
+  "/LICENSE",
+  "/pyproject.toml",
+  "/CHANGELOG.md",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["glasswarp"]
+
+# Bundle showcase scripts so ``glasswarp-demo`` works after pip install.
+[tool.hatch.build.targets.wheel.force-include]
+"examples/minesweeper_solver_demo.py" = "glasswarp/demos/scripts/minesweeper_solver_demo.py"
+"examples/minesweeper_grid.py" = "glasswarp/demos/scripts/minesweeper_grid.py"
+"examples/minesweeper_solver.py" = "glasswarp/demos/scripts/minesweeper_solver.py"
+"examples/paint_mona_lisa_demo.py" = "glasswarp/demos/scripts/paint_mona_lisa_demo.py"
+"examples/paint_mark_demo.py" = "glasswarp/demos/scripts/paint_mark_demo.py"
+"examples/notepad_uia_demo.py" = "glasswarp/demos/scripts/notepad_uia_demo.py"
+"examples/safe_session.py" = "glasswarp/demos/scripts/safe_session.py"
+"examples/assets/mona_lisa.jpg" = "glasswarp/demos/scripts/assets/mona_lisa.jpg"
