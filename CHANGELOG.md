@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 — 2026-07-23
+
+- Point package metadata Repository / Issues / Changelog URLs at the public
+  [`glasswarp/python-sdk`](https://github.com/glasswarp/python-sdk) repo
+
 ## 0.1.4 — 2026-07-23
 
 - `send_input` retries HTTP 429 using `retry_after_ms` / `Retry-After`

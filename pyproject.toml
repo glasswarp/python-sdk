@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "glasswarp"
-version = "0.1.4"
+version = "0.1.5"
 description = "Eyes and hands for AI agents on real Windows — Python SDK for the Glasswarp Platform API."
 readme = "README.md"
 license = "Apache-2.0"
