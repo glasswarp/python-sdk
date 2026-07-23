@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6 — 2026-07-23
+
+- Mona Lisa showcase defaults: **40 columns / 18 colors** (~2400 tiles), matching
+  the robust demo and docs / MCP / `glasswarp-demo mona-lisa`
+
 ## 0.1.5 — 2026-07-23
 
 - Point package metadata Repository / Issues / Changelog URLs at the public

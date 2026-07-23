@@ -1,6 +1,8 @@
-"""Paint a simplified Mona Lisa and save it to the Desktop.
+"""Paint the Mona Lisa mosaic in MS Paint and save it to the Desktop.
 
-EXAMPLE / CUSTOMER CODE — not platform. Short showcase:
+EXAMPLE / CUSTOMER CODE — not platform. Showcase defaults match the high-res
+plan (40 columns × ~60 rows, 18 quantized colors ≈ 2400 tiles). Override with
+``MONA_COLS`` / ``MONA_COLORS`` if you need a faster smoke run.
 
   launch Paint → mosaic fill → Save As via address bar (shell:Desktop) → done
 
@@ -11,7 +13,7 @@ Safe-session hygiene: ``safe_session.py`` + docs.glasswarp.com/guides/safe-agent
 
 Requires:
   pip install "glasswarp[grounding]"
-  export GLASSWARP_API_KEY=gw_live_sk_REPLACE_WITH_YOUR_KEY
+  export GLASSWARP_API_KEY=gw_live_sk_...
 """
 
 from __future__ import annotations
@@ -57,9 +59,10 @@ PAINT_PATH = os.environ.get("PAINT_PATH", r"C:\Windows\System32\mspaint.exe")
 MONA_SRC = os.environ.get(
     "MONA_SRC", os.path.join(_EXAMPLES, "assets", "mona_lisa.jpg")
 )
-# Keep defaults modest so the example stays readable and finishes quickly.
-GRID_COLS = int(os.environ.get("MONA_COLS", "24"))
-PALETTE_SIZE = int(os.environ.get("MONA_COLORS", "10"))
+# Showcase defaults = high-res plan (~40×60 ≈ 2400 tiles, 18 Edit-Colors visits).
+# Same as paint_mona_lisa_demo_robust.py so glasswarp-demo / MCP / docs match.
+GRID_COLS = int(os.environ.get("MONA_COLS", "40"))
+PALETTE_SIZE = int(os.environ.get("MONA_COLORS", "18"))
 # Input rate limit counts each event (~30/sec sustained, burst 60). Stay under
 # the burst and pace batches so fills don't 429 mid-mosaic.
 FILL_BATCH = int(os.environ.get("MONA_FILL_BATCH", "24"))

@@ -27,7 +27,7 @@ DEMOS: dict[str, dict[str, Any]] = {
     "mona-lisa": {
         "script": "paint_mona_lisa_demo.py",
         "title": "Mona Lisa (Paint)",
-        "summary": "Paint a simplified Mona Lisa mosaic in Microsoft Paint and save it to the Desktop.",
+        "summary": "Paint a ~40×60 / 18-color Mona Lisa mosaic in Microsoft Paint and save it to the Desktop.",
         "command": "glasswarp-demo mona-lisa",
         "install": 'pip install "glasswarp[demos]"',
         "docs_url": "https://docs.glasswarp.com/examples/mona-lisa",
@@ -133,7 +133,7 @@ def _print_list(*, as_json: bool) -> None:
         print(f"  {demo_id:12}  {meta['summary']}")
     print(
         "\nUsage:\n"
-        "  export GLASSWARP_API_KEY=gw_live_sk_REPLACE_WITH_YOUR_KEY\n"
+        "  export GLASSWARP_API_KEY=gw_live_sk_...\n"
         "  glasswarp-demo minesweeper\n"
         "  glasswarp-demo mona-lisa\n"
         "\n"
@@ -180,7 +180,7 @@ def main(argv: list[str] | None = None) -> None:
     if not os.environ.get("GLASSWARP_API_KEY", "").strip():
         raise SystemExit(
             "Set GLASSWARP_API_KEY first (Console → API Keys).\n"
-            "  export GLASSWARP_API_KEY=gw_live_sk_REPLACE_WITH_YOUR_KEY"
+            "  export GLASSWARP_API_KEY=gw_live_sk_..."
         )
 
     script_dir = str(script.parent)

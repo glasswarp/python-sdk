@@ -23,7 +23,7 @@ from glasswarp.types import (
     StreamConnection,
 )
 
-__version__ = "0.1.5"
+__version__ = "0.1.6"
 __all__ = [
     "GlasswarpClient",
     "GlasswarpError",
